@@ -134,7 +134,7 @@
           },
           {
             "position": {
-              "x": 840,
+              "x": 1010,
               "y": 120
             },
             "size": {
@@ -314,8 +314,21 @@
               "hasOpenThreats": false,
               "threats": [
                 {
+                  "id": "88fea766-5fc3-5ced-8d14-4abe59246c9b",
+                  "title": "T04: Outsider logs in as a support employee with stolen credentials",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "A phished support password lets an outsider log in to the dashboard as that employee.",
+                  "mitigation": "Require SSO with phishing-resistant MFA and allow dashboard access only from the office network or company VPN on managed devices. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
                   "id": "e0b755a2-a98d-51e1-9591-2331b5801a2b",
-                  "title": "T04: Support employee denies issuing a refund or block",
+                  "title": "T05: Support employee denies issuing a refund or block",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Repudiation",
@@ -323,7 +336,7 @@
                   "mitigation": "Use personal SSO accounts only, log every dashboard action with employee ID, reason code and before/after values to an append-only audit store, and review refunds daily. Principle: audit.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 4,
+                  "number": 5,
                   "score": ""
                 }
               ],
@@ -363,25 +376,12 @@
               "threats": [
                 {
                   "id": "5e788b93-5742-53d4-bdaa-050ea1338146",
-                  "title": "T05: Any support employee can refund unlimited money",
+                  "title": "T06: Any support employee can refund unlimited money",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Elevation of privilege",
                   "description": "Every support account can refund any amount to any account and block anyone, so one employee has the full power of the platform.",
                   "mitigation": "Split roles (viewer, agent, supervisor), cap agent refunds at 50 GEL per trip, allow refunds only to the original payment token, and require supervisor approval above the cap. Principles: least privilege, fail-safe defaults.",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 5,
-                  "score": ""
-                },
-                {
-                  "id": "88fea766-5fc3-5ced-8d14-4abe59246c9b",
-                  "title": "T06: Stolen support credentials used on the dashboard",
-                  "status": "Mitigated",
-                  "severity": "Medium",
-                  "type": "Spoofing",
-                  "description": "A phished support password lets an outsider log in to the dashboard as that employee.",
-                  "mitigation": "Require SSO with phishing-resistant MFA and allow dashboard access only from the office network or company VPN on managed devices. Principle: defense in depth.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 6,
@@ -495,7 +495,7 @@
           },
           {
             "position": {
-              "x": 1045,
+              "x": 1215,
               "y": 175
             },
             "size": {
@@ -572,7 +572,7 @@
           },
           {
             "position": {
-              "x": 1180,
+              "x": 1350,
               "y": 480
             },
             "size": {
@@ -642,7 +642,7 @@
           },
           {
             "position": {
-              "x": 1045,
+              "x": 1215,
               "y": 760
             },
             "size": {
@@ -706,7 +706,7 @@
           },
           {
             "position": {
-              "x": 1585,
+              "x": 1905,
               "y": 210
             },
             "size": {
@@ -740,7 +740,7 @@
           },
           {
             "position": {
-              "x": 1585,
+              "x": 1905,
               "y": 760
             },
             "size": {
@@ -844,7 +844,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "card details (tokenization)",
+              "name": "card details (tokenization) [public]",
               "description": "Card number goes from the app directly to the payment provider, which returns a token. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -861,7 +861,7 @@
                 "position": 0.5,
                 "attrs": {
                   "label": {
-                    "text": "card details (tokenization)"
+                    "text": "card details (tokenization) [public]"
                   }
                 }
               }
@@ -878,7 +878,7 @@
                 "y": 50
               },
               {
-                "x": 1670,
+                "x": 1990,
                 "y": 50
               }
             ]
@@ -904,7 +904,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "trip order (route, price, token)",
+              "name": "trip order (route, price, token) [public]",
               "description": "Order with pickup, destination, client-calculated price and card token. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -932,10 +932,10 @@
             "id": "9c807dbd-52a5-5764-a4a5-db2c4121ff74",
             "labels": [
               {
-                "position": 0.3398,
+                "position": 0.3813,
                 "attrs": {
                   "label": {
-                    "text": "trip order (route, price, token)"
+                    "text": "trip order (route, price, token) [public]"
                   }
                 }
               }
@@ -948,7 +948,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 215
               }
             ]
@@ -974,7 +974,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "driver assigned, ETA",
+              "name": "driver assigned, ETA [public]",
               "description": "Assigned driver, car details and arrival time returned to the passenger. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -988,10 +988,10 @@
             "id": "80dd5983-11b8-59c3-99dc-d20cdb21d4a9",
             "labels": [
               {
-                "position": 0.6237,
+                "position": 0.5995,
                 "attrs": {
                   "label": {
-                    "text": "driver assigned, ETA"
+                    "text": "driver assigned, ETA [public]"
                   }
                 }
               }
@@ -1004,7 +1004,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 330
               }
             ]
@@ -1081,11 +1081,11 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "refund / block command",
-              "description": "Dashboard asks the Trip API to refund a trip or block an account. Crosses the public Internet.",
+              "name": "lookup, refund, block request [public]",
+              "description": "Dashboard asks the Trip API to look up trips, refund a trip or block an account. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "protocol": "HTTPS (internal)",
+              "protocol": "HTTPS over VPN",
               "isEncrypted": true,
               "isPublicNetwork": true,
               "hasOpenThreats": false,
@@ -1095,10 +1095,10 @@
             "id": "27a3cf23-ef84-55a0-905c-8b8f2c9b0342",
             "labels": [
               {
-                "position": 0.3347,
+                "position": 0.3733,
                 "attrs": {
                   "label": {
-                    "text": "refund / block command"
+                    "text": "lookup, refund, block request [public]"
                   }
                 }
               }
@@ -1111,7 +1111,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 450
               }
             ]
@@ -1137,37 +1137,37 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "trip & account lookup",
-              "description": "Dashboard reads trips and accounts directly from the database over the VPN link. Crosses the public Internet.",
+              "name": "trip & account data [public]",
+              "description": "Trip API returns trip and account details to the dashboard; the dashboard has no direct database access. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "protocol": "PostgreSQL over TLS",
+              "protocol": "HTTPS over VPN",
               "isEncrypted": true,
               "isPublicNetwork": true,
               "hasOpenThreats": false,
               "isBidirectional": false,
               "threats": []
             },
-            "id": "7e2c4cc1-5502-5dab-963f-abbce5c3a4fb",
+            "id": "6ce19df4-0bcd-5d61-9113-4968e1801967",
             "labels": [
               {
-                "position": 0.2659,
+                "position": 0.6649,
                 "attrs": {
                   "label": {
-                    "text": "trip & account lookup"
+                    "text": "trip & account data [public]"
                   }
                 }
               }
             ],
             "source": {
-              "cell": "840a98bc-b985-5ea7-9d6a-11b271dcdfff"
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
             },
             "target": {
-              "cell": "b8e1e4aa-cfed-5733-9a65-ed3ed10d6551"
+              "cell": "840a98bc-b985-5ea7-9d6a-11b271dcdfff"
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 560
               }
             ]
@@ -1244,7 +1244,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "GPS location every 5 s",
+              "name": "GPS location every 5 s [public]",
               "description": "Driver position streamed to the matching service. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1272,10 +1272,10 @@
             "id": "ea831bb6-9957-52c6-b954-a7a04b5836b8",
             "labels": [
               {
-                "position": 0.3652,
+                "position": 0.3948,
                 "attrs": {
                   "label": {
-                    "text": "GPS location every 5 s"
+                    "text": "GPS location every 5 s [public]"
                   }
                 }
               }
@@ -1288,7 +1288,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 800
               }
             ]
@@ -1314,7 +1314,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "trip offer",
+              "name": "trip offer [public]",
               "description": "Trip offer with pickup point and price pushed to the driver. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1328,10 +1328,10 @@
             "id": "74abee07-cfac-574c-97bb-5f8c5dfad28b",
             "labels": [
               {
-                "position": 0.6649,
+                "position": 0.622,
                 "attrs": {
                   "label": {
-                    "text": "trip offer"
+                    "text": "trip offer [public]"
                   }
                 }
               }
@@ -1344,7 +1344,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 920
               }
             ]
@@ -1400,7 +1400,7 @@
             },
             "vertices": [
               {
-                "x": 1170,
+                "x": 1340,
                 "y": 690
               }
             ]
@@ -1456,7 +1456,7 @@
             },
             "vertices": [
               {
-                "x": 1060,
+                "x": 1230,
                 "y": 430
               }
             ]
@@ -1563,7 +1563,7 @@
             },
             "vertices": [
               {
-                "x": 1320,
+                "x": 1490,
                 "y": 690
               }
             ]
@@ -1589,7 +1589,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "charge / refund (token)",
+              "name": "charge / refund (token) [public]",
               "description": "Trip API charges or refunds the saved card token. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1603,10 +1603,10 @@
             "id": "52c22d38-cce1-5473-909b-c6b67bc4f500",
             "labels": [
               {
-                "position": 0.28,
+                "position": 0.6,
                 "attrs": {
                   "label": {
-                    "text": "charge / refund (token)"
+                    "text": "charge / refund (token) [public]"
                   }
                 }
               }
@@ -1640,7 +1640,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "route & ETA request",
+              "name": "route & ETA request [public]",
               "description": "Matching asks the maps API for route and arrival time. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1668,10 +1668,10 @@
             "id": "f61e0e3d-a150-598b-b481-59a2b4ff98e9",
             "labels": [
               {
-                "position": 0.2504,
+                "position": 0.58,
                 "attrs": {
                   "label": {
-                    "text": "route & ETA request"
+                    "text": "route & ETA request [public]"
                   }
                 }
               }
@@ -1684,7 +1684,7 @@
             },
             "vertices": [
               {
-                "x": 1290,
+                "x": 1460,
                 "y": 800
               }
             ]
@@ -1710,7 +1710,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "route, ETA",
+              "name": "route, ETA [public]",
               "description": "Route and arrival time returned. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1724,10 +1724,10 @@
             "id": "ffebecc3-7313-535e-bca0-c0662d036a40",
             "labels": [
               {
-                "position": 0.7319,
+                "position": 0.8013,
                 "attrs": {
                   "label": {
-                    "text": "route, ETA"
+                    "text": "route, ETA [public]"
                   }
                 }
               }
@@ -1740,7 +1740,7 @@
             },
             "vertices": [
               {
-                "x": 1290,
+                "x": 1460,
                 "y": 915
               }
             ]

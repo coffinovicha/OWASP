@@ -20,7 +20,7 @@
         "cells": [
           {
             "position": {
-              "x": 840,
+              "x": 1010,
               "y": 120
             },
             "size": {
@@ -58,7 +58,7 @@
           },
           {
             "position": {
-              "x": 1520,
+              "x": 1840,
               "y": 120
             },
             "size": {
@@ -96,7 +96,7 @@
           },
           {
             "position": {
-              "x": 1520,
+              "x": 1840,
               "y": 780
             },
             "size": {
@@ -164,8 +164,21 @@
               "hasOpenThreats": false,
               "threats": [
                 {
+                  "id": "a2b668a2-ffb3-56d1-9998-567f0f116b62",
+                  "title": "T01: Account takeover through a guessed or reused password-reset token",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Predictable or long-lived reset tokens let an attacker reset a student's password and log in as that student.",
+                  "mitigation": "Generate 128-bit random single-use tokens that expire after 15 minutes, invalidate all sessions after a reset, and email the user when the password changes. Principle: fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
                   "id": "9b5d2753-241c-5f63-ac29-e5667c1cde0a",
-                  "title": "T01: Credential stuffing against student accounts",
+                  "title": "T02: Credential stuffing against student accounts",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Spoofing",
@@ -173,7 +186,7 @@
                   "mitigation": "Add MFA through the university SSO (TOTP or passkey), block known-breached passwords at sign-up and reset, and rate-limit login attempts per account and per IP. Principle: defense in depth.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 1,
+                  "number": 2,
                   "score": ""
                 }
               ],
@@ -213,7 +226,7 @@
               "threats": [
                 {
                   "id": "96c278c4-5b2a-5854-99f6-ff4c3540c4f7",
-                  "title": "T02: Lecturer denies changing a grade",
+                  "title": "T03: Lecturer denies changing a grade",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Repudiation",
@@ -221,7 +234,7 @@
                   "mitigation": "Store every grade change with user ID, old and new value, timestamp and IP in an append-only grade history table, and ask for re-authentication when a grade sheet is submitted. Principle: audit.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 2,
+                  "number": 3,
                   "score": ""
                 }
               ],
@@ -261,7 +274,7 @@
               "threats": [
                 {
                   "id": "d4dda948-f530-5e15-877c-9a7ec6d097a7",
-                  "title": "T03: Phished registrar account changes grades",
+                  "title": "T04: Phished registrar account changes grades",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Spoofing",
@@ -269,7 +282,7 @@
                   "mitigation": "Require FIDO2 keys for registrar accounts, allow registrar functions only from the university network or VPN, and notify the lecturer of record whenever the registrar changes a grade. Principles: defense in depth, audit.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 3,
+                  "number": 4,
                   "score": ""
                 }
               ],
@@ -278,7 +291,7 @@
           },
           {
             "position": {
-              "x": 925,
+              "x": 1095,
               "y": 485
             },
             "size": {
@@ -309,7 +322,7 @@
               "threats": [
                 {
                   "id": "cd6b7b32-aa29-5fb0-9dba-fbb8cbf2dabf",
-                  "title": "T04: Role flag in the session cookie edited to 'registrar'",
+                  "title": "T05: Role flag in the session cookie edited to 'registrar'",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Elevation of privilege",
@@ -317,30 +330,17 @@
                   "mitigation": "Use server-side sessions: the cookie carries only a random session ID, the role is loaded from the database on each request, and every grade endpoint checks it. Principles: least privilege, fail-safe defaults.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 4,
+                  "number": 5,
                   "score": ""
                 },
                 {
                   "id": "0f6b036f-83f5-55f4-bab5-d6cd23e24a45",
-                  "title": "T05: Lecturer edits grades in courses they do not teach",
+                  "title": "T06: Lecturer edits grades in courses they do not teach",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Elevation of privilege",
                   "description": "A lecturer changes the course ID in the grade-entry request and writes grades for another lecturer's course.",
                   "mitigation": "Check on the server that the lecturer is the assigned teacher for that course and term before every read or write, and lock the grade sheet once it is submitted. Principles: least privilege, input validation.",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 5,
-                  "score": ""
-                },
-                {
-                  "id": "a2b668a2-ffb3-56d1-9998-567f0f116b62",
-                  "title": "T06: Password-reset token guessed or reused",
-                  "status": "Mitigated",
-                  "severity": "Medium",
-                  "type": "Spoofing",
-                  "description": "Predictable or long-lived reset tokens let an attacker reset another user's password and log in as them.",
-                  "mitigation": "Generate 128-bit random single-use tokens that expire after 15 minutes, invalidate all sessions after a reset, and email the user when the password changes. Principle: fail-safe defaults.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 6,
@@ -368,7 +368,7 @@
           },
           {
             "position": {
-              "x": 1045,
+              "x": 1215,
               "y": 175
             },
             "size": {
@@ -432,7 +432,7 @@
           },
           {
             "position": {
-              "x": 925,
+              "x": 1095,
               "y": 810
             },
             "size": {
@@ -483,7 +483,7 @@
           },
           {
             "position": {
-              "x": 1175,
+              "x": 1345,
               "y": 520
             },
             "size": {
@@ -553,7 +553,7 @@
           },
           {
             "position": {
-              "x": 1585,
+              "x": 1905,
               "y": 190
             },
             "size": {
@@ -601,7 +601,7 @@
           },
           {
             "position": {
-              "x": 1585,
+              "x": 1905,
               "y": 660
             },
             "size": {
@@ -635,7 +635,7 @@
           },
           {
             "position": {
-              "x": 1575,
+              "x": 1895,
               "y": 900
             },
             "size": {
@@ -711,7 +711,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "login (email + password)",
+              "name": "login (email + password) [public]",
               "description": "Student credentials sent from any browser. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -739,10 +739,10 @@
             "id": "4460b9cb-5874-5dc2-8dfa-995447251499",
             "labels": [
               {
-                "position": 0.6334,
+                "position": 0.6198,
                 "attrs": {
                   "label": {
-                    "text": "login (email + password)"
+                    "text": "login (email + password) [public]"
                   }
                 }
               }
@@ -755,7 +755,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 330
               }
             ]
@@ -781,7 +781,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "grades, payment page, session cookie",
+              "name": "grades, payment page, session cookie [public]",
               "description": "Pages returned to the student, plus the session cookie that carries the role flag. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -795,10 +795,10 @@
             "id": "6a040280-545b-5ca1-81e3-d69ba9cca283",
             "labels": [
               {
-                "position": 0.3056,
+                "position": 0.3391,
                 "attrs": {
                   "label": {
-                    "text": "grades, payment page, session cookie"
+                    "text": "grades, payment page, session cookie [public]"
                   }
                 }
               }
@@ -811,7 +811,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 440
               }
             ]
@@ -837,7 +837,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "card payment",
+              "name": "card payment [public]",
               "description": "Student is redirected to the bank page and pays by card. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -854,7 +854,7 @@
                 "position": 0.35,
                 "attrs": {
                   "label": {
-                    "text": "card payment"
+                    "text": "card payment [public]"
                   }
                 }
               }
@@ -871,7 +871,7 @@
                 "y": 90
               },
               {
-                "x": 1670,
+                "x": 1990,
                 "y": 90
               }
             ]
@@ -897,7 +897,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "login + grade entry",
+              "name": "login + grade entry [public]",
               "description": "Lecturer logs in and submits grades for a course. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -914,7 +914,7 @@
                 "position": 0.5,
                 "attrs": {
                   "label": {
-                    "text": "login + grade entry"
+                    "text": "login + grade entry [public]"
                   }
                 }
               }
@@ -948,7 +948,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "grade change (role flag)",
+              "name": "grade change (role flag) [public]",
               "description": "Registrar changes a grade; authorization relies on the role flag in the cookie. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -962,10 +962,10 @@
             "id": "b3a45e73-c408-5263-9c62-0e3c9b4a7635",
             "labels": [
               {
-                "position": 0.6508,
+                "position": 0.6318,
                 "attrs": {
                   "label": {
-                    "text": "grade change (role flag)"
+                    "text": "grade change (role flag) [public]"
                   }
                 }
               }
@@ -978,7 +978,7 @@
             },
             "vertices": [
               {
-                "x": 725,
+                "x": 810,
                 "y": 760
               }
             ]
@@ -1004,7 +1004,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "payment callback",
+              "name": "payment callback [public]",
               "description": "Gateway tells CampusPay that a payment succeeded, with the student ID and amount. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1032,10 +1032,10 @@
             "id": "5d93ecd2-2b76-5dbe-9bb9-ac7412b6daf8",
             "labels": [
               {
-                "position": 0.75,
+                "position": 0.44,
                 "attrs": {
                   "label": {
-                    "text": "payment callback"
+                    "text": "payment callback [public]"
                   }
                 }
               }
@@ -1150,7 +1150,7 @@
             },
             "vertices": [
               {
-                "x": 1125,
+                "x": 1295,
                 "y": 465
               }
             ]
@@ -1206,7 +1206,7 @@
             },
             "vertices": [
               {
-                "x": 1205,
+                "x": 1375,
                 "y": 645
               }
             ]
@@ -1232,7 +1232,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "reset link, grade notice",
+              "name": "reset link, grade notice [public]",
               "description": "Web app submits reset links and grade notifications to the email provider. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1246,10 +1246,10 @@
             "id": "4e4a426f-26f3-557b-b9f6-eb0a3485b6ec",
             "labels": [
               {
-                "position": 0.5046,
+                "position": 0.36,
                 "attrs": {
                   "label": {
-                    "text": "reset link, grade notice"
+                    "text": "reset link, grade notice [public]"
                   }
                 }
               }
@@ -1262,7 +1262,7 @@
             },
             "vertices": [
               {
-                "x": 1300,
+                "x": 1470,
                 "y": 780
               }
             ]
@@ -1288,7 +1288,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "password-reset email",
+              "name": "password-reset email [public]",
               "description": "Reset link and notifications delivered to the student's mailbox. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1319,7 +1319,7 @@
                 "position": 0.5,
                 "attrs": {
                   "label": {
-                    "text": "password-reset email"
+                    "text": "password-reset email [public]"
                   }
                 }
               }
@@ -1332,11 +1332,11 @@
             },
             "vertices": [
               {
-                "x": 1470,
+                "x": 1790,
                 "y": 640
               },
               {
-                "x": 1470,
+                "x": 1790,
                 "y": 45
               },
               {
@@ -1421,7 +1421,7 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "Excel grade list download",
+              "name": "Excel grade list download [public]",
               "description": "Excel file downloaded to the lecturer's own laptop. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1435,10 +1435,10 @@
             "id": "41292d33-0bca-5c0e-bb94-ed24da23408d",
             "labels": [
               {
-                "position": 0.35,
+                "position": 0.7,
                 "attrs": {
                   "label": {
-                    "text": "Excel grade list download"
+                    "text": "Excel grade list download [public]"
                   }
                 }
               }
