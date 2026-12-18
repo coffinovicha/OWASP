@@ -633,7 +633,21 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "threats": [],
+              "threats": [
+                {
+                  "id": "6f064776-b99f-5d4b-a668-614bf59116df",
+                  "title": "T14: Phishing emails impersonate CampusPay password resets",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Attackers send emails that look like CampusPay reset or grade notices from the university domain and collect students' passwords on a fake page.",
+                  "mitigation": "Publish SPF, DKIM and DMARC with p=reject for the sending domain, link only to the official portal domain, never ask for the current password in a reset flow, and keep the email-service API key in a secrets manager. Principles: defense in depth, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ],
               "providesAuthentication": false
             }
           },
@@ -675,7 +689,7 @@
               "threats": [
                 {
                   "id": "8caa1e45-fa38-517c-bc0c-4c132a3dd8d0",
-                  "title": "T14: Grade lists leak from lost or shared laptops",
+                  "title": "T15: Grade lists leak from lost or shared laptops",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Information disclosure",
@@ -683,7 +697,7 @@
                   "mitigation": "Prefer in-portal grade views; where export is needed, issue password-protected files that expire, require full-disk encryption on any device used for exports, and log every export. Principles: least privilege, audit.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 14,
+                  "number": 15,
                   "score": ""
                 }
               ],
@@ -727,7 +741,7 @@
               "threats": [
                 {
                   "id": "0ffdc16f-c480-5b9e-b3ba-f4cb300d5167",
-                  "title": "T15: Password or session cookie sniffed on campus Wi-Fi",
+                  "title": "T16: Password or session cookie sniffed on campus Wi-Fi",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Information disclosure",
@@ -735,7 +749,7 @@
                   "mitigation": "Serve HTTPS only with HSTS preload, set Secure, HttpOnly and SameSite=Lax on cookies, and disable TLS below 1.2. Principles: defense in depth, fail-safe defaults.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 15,
+                  "number": 16,
                   "score": ""
                 }
               ]
@@ -1020,7 +1034,7 @@
               "threats": [
                 {
                   "id": "628d915a-2e96-58d1-8a7f-4de1320ce664",
-                  "title": "T16: Lost callback leaves a paid student marked unpaid",
+                  "title": "T17: Lost callback leaves a paid student marked unpaid",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Denial of service",
@@ -1028,7 +1042,7 @@
                   "mitigation": "Poll the gateway status API for orders still pending after 10 minutes, retry from a queue, and never block registration automatically on a missing callback without manual review. Principle: fail-safe defaults.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 16,
+                  "number": 17,
                   "score": ""
                 }
               ]
@@ -1304,7 +1318,7 @@
               "threats": [
                 {
                   "id": "a741d6a7-4641-5a2b-ae67-f070853c033c",
-                  "title": "T17: Password-reset link exposed in transit or in the mailbox",
+                  "title": "T18: Password-reset link exposed in transit or in the mailbox",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Information disclosure",
@@ -1312,7 +1326,7 @@
                   "mitigation": "Make reset tokens single-use with a 15-minute expiry, set Referrer-Policy: no-referrer on the reset page, and require the second factor after a password reset. Principles: fail-safe defaults, defense in depth.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 17,
+                  "number": 18,
                   "score": ""
                 }
               ]
@@ -1460,6 +1474,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "Maksim Iavich",
-    "threatTop": 17
+    "threatTop": 18
   }
 }

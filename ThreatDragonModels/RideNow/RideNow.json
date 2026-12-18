@@ -738,7 +738,21 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "threats": [],
+              "threats": [
+                {
+                  "id": "2f1a8ff7-4527-56c5-b972-574ec804cde2",
+                  "title": "T16: Impostor answers as the payment provider",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "If the Trip API's provider endpoint is redirected by DNS poisoning or a wrong configuration, an impostor can return fake 'charge succeeded' or 'refund done' answers.",
+                  "mitigation": "Call only the provider's official HTTPS endpoint with strict hostname verification, verify the signature on every provider response and webhook, treat any unverified answer as a failed payment, and keep the provider key in a secrets manager. Principles: defense in depth, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ],
               "providesAuthentication": false
             }
           },
@@ -772,7 +786,21 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "threats": [],
+              "threats": [
+                {
+                  "id": "4d0670f3-390e-50b5-a773-7e6cb309805b",
+                  "title": "T17: Impersonated maps API returns manipulated routes",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Spoofing",
+                  "description": "An impostor endpoint answering as the maps API could return longer routes or wrong arrival times, which would distort prices and matching.",
+                  "mitigation": "Use the provider's official HTTPS endpoint with hostname verification, keep the maps key server-side and restricted to backend IP addresses, and reject routes longer than three times the straight-line distance. Principles: input validation, defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                }
+              ],
               "providesAuthentication": false
             }
           },
@@ -920,7 +948,7 @@
               "threats": [
                 {
                   "id": "81d1e8fd-b84f-5c57-9b4d-28ce4de12ded",
-                  "title": "T16: Trip order changed through a rogue hotspot",
+                  "title": "T18: Trip order changed through a rogue hotspot",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Tampering",
@@ -928,7 +956,7 @@
                   "mitigation": "Use TLS 1.3 with certificate pinning, sign the order with the device key, and validate the price server-side against the quote. Principles: defense in depth, input validation.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 16,
+                  "number": 18,
                   "score": ""
                 }
               ]
@@ -1260,7 +1288,7 @@
               "threats": [
                 {
                   "id": "4c67fbbd-18b3-51e9-baf8-11970aff893c",
-                  "title": "T17: Driver location stream read on public Wi-Fi",
+                  "title": "T19: Driver location stream read on public Wi-Fi",
                   "status": "Mitigated",
                   "severity": "Low",
                   "type": "Information disclosure",
@@ -1268,7 +1296,7 @@
                   "mitigation": "Pin the backend certificate in the driver app, use TLS 1.3, and authenticate the WebSocket with a short-lived token. Principle: defense in depth.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 17,
+                  "number": 19,
                   "score": ""
                 }
               ]
@@ -1656,7 +1684,7 @@
               "threats": [
                 {
                   "id": "7218fae5-d4e5-5a23-b578-15ac35a45dce",
-                  "title": "T18: Maps API outage or quota exhaustion stops matching",
+                  "title": "T20: Maps API outage or quota exhaustion stops matching",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Denial of service",
@@ -1664,7 +1692,7 @@
                   "mitigation": "Cache recent routes, configure a second maps provider as fallback, alert at 80% of the quota, and fall back to a straight-line estimate marked as provisional. Principles: defense in depth, fail-safe defaults.",
                   "modelType": "STRIDE",
                   "new": false,
-                  "number": 18,
+                  "number": 20,
                   "score": ""
                 }
               ]
@@ -1754,6 +1782,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "Maksim Iavich",
-    "threatTop": 18
+    "threatTop": 20
   }
 }
