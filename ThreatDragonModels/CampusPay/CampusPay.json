@@ -377,7 +377,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Payment Callback Handler"
+                "text": "Payment Callback"
               },
               "body": {
                 "stroke": "#333333",
@@ -391,7 +391,7 @@
             "id": "40cc90df-be59-5a19-9c90-754b758112fd",
             "data": {
               "type": "tm.Process",
-              "name": "Payment Callback Handler",
+              "name": "Payment Callback",
               "description": "Public endpoint that receives the gateway's 'payment successful' callback with student ID and amount.",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1004,8 +1004,8 @@
             "connector": "normal",
             "data": {
               "type": "tm.Flow",
-              "name": "payment callback (student ID, amount)",
-              "description": "Gateway tells CampusPay that a payment succeeded. Crosses the public Internet.",
+              "name": "payment callback",
+              "description": "Gateway tells CampusPay that a payment succeeded, with the student ID and amount. Crosses the public Internet.",
               "outOfScope": false,
               "reasonOutOfScope": "",
               "protocol": "HTTPS POST",
@@ -1035,7 +1035,7 @@
                 "position": 0.75,
                 "attrs": {
                   "label": {
-                    "text": "payment callback (student ID, amount)"
+                    "text": "payment callback"
                   }
                 }
               }
