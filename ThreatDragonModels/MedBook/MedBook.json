@@ -1,0 +1,1662 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "MedBook - Clinic Appointments and Lab Results",
+    "owner": "Student Name",
+    "description": "Threat model of MedBook, a clinic system where patients book doctor visits and view lab results from a mobile app, doctors use a web portal from the clinic office network, and clinic staff manage doctor accounts through an admin panel. Modelled before development starts, using STRIDE per element.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "MedBook - STRIDE data-flow diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "description": "Level-1 DFD of MedBook with trust boundaries and STRIDE threats.",
+        "cells": [
+          {
+            "position": {
+              "x": 30,
+              "y": 30
+            },
+            "size": {
+              "width": 580,
+              "height": 250
+            },
+            "attrs": {
+              "label": {
+                "text": "Clinic Office Network"
+              },
+              "headerText": {
+                "text": "Clinic Office Network"
+              },
+              "text": {
+                "text": "Clinic Office Network"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "5ff71d39-f15b-56e1-9da5-4b3b01f46bb3",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Clinic Office Network",
+              "description": "Clinic LAN and Wi-Fi used by doctors. Traffic leaves it over the public Internet to reach the API server.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 760
+            },
+            "size": {
+              "width": 580,
+              "height": 240
+            },
+            "attrs": {
+              "label": {
+                "text": "Patient Phone"
+              },
+              "headerText": {
+                "text": "Patient Phone"
+              },
+              "text": {
+                "text": "Patient Phone"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "fc077d32-338a-5467-b4e3-c6aac9b4c068",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Patient Phone",
+              "description": "The patient's own smartphone running the MedBook app; not controlled by MedBook.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 840,
+              "y": 120
+            },
+            "size": {
+              "width": 560,
+              "height": 880
+            },
+            "attrs": {
+              "label": {
+                "text": "MedBook Backend (cloud VPC)"
+              },
+              "headerText": {
+                "text": "MedBook Backend (cloud VPC)"
+              },
+              "text": {
+                "text": "MedBook Backend (cloud VPC)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "d28d060e-b65c-5015-bcb7-d8a91beca7ba",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "MedBook Backend (cloud VPC)",
+              "description": "MedBook-operated servers: API server, admin panel, patient database and the log file.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1520,
+              "y": 120
+            },
+            "size": {
+              "width": 300,
+              "height": 220
+            },
+            "attrs": {
+              "label": {
+                "text": "Cloud Storage Provider"
+              },
+              "headerText": {
+                "text": "Cloud Storage Provider"
+              },
+              "text": {
+                "text": "Cloud Storage Provider"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "05cd41df-efb5-52bc-8c1c-38f1637dc30f",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Cloud Storage Provider",
+              "description": "Third-party object storage account holding lab result PDFs.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 115
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Doctor"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "id": "c6b5bc38-2c3c-5610-ac61-fa3e3bead064",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Doctor",
+              "description": "Clinic doctor who views patient history and uploads lab result PDFs through the web portal.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "105bfc67-3c52-59d5-bd4c-4cfdbd4fcbce",
+                  "title": "T01: Doctor denies viewing or changing a record",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A doctor claims that a record view or lab upload made under their account was done by someone else, and the plain-text log cannot prove otherwise.",
+                  "mitigation": "Give every doctor a personal account with MFA (no shared clinic logins) and write each record view and upload as a signed audit event with user ID, patient ID, timestamp and source IP to an append-only store. Principle: audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 80
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Doctor Web Portal"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "id": "2bc803ac-7a1c-5fcb-996e-a5f5e4e74906",
+            "data": {
+              "type": "tm.Process",
+              "name": "Doctor Web Portal",
+              "description": "Browser-based portal used by doctors to search patients, read history and upload lab PDFs.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "9e725068-f164-5b24-9662-55ff96c9e9b2",
+                  "title": "T02: Altered or mislabelled lab PDF overwrites the real result",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "A dishonest doctor, or malware using a doctor's session, uploads a modified PDF that replaces a patient's genuine lab result.",
+                  "mitigation": "Make uploaded results immutable (new uploads create a new version, old versions are kept), store a SHA-256 hash of each file, accept only PDF up to 10 MB after server-side type checks, and record the uploader's identity. Principles: input validation, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 470
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Clinic Staff (Admin)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 4,
+            "id": "7c55e004-a726-5af3-8984-510c32c54217",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Clinic Staff (Admin)",
+              "description": "Clinic administrative staff who create, disable and edit doctor accounts through /admin.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "ec3ced06-b8b8-5008-980e-31bf76f531c3",
+                  "title": "T03: Phished staff credentials used on /admin",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker phishes a staff member's password and logs in to the Internet-facing admin panel as that person.",
+                  "mitigation": "Require FIDO2 security keys for all admin accounts, end idle admin sessions after 15 minutes, and alert on admin logins from new devices or countries. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 840
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "529c3e42-5e75-5943-8e13-8e08172ef442",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Patient",
+              "description": "Registered patient using the mobile app to book visits and download lab results.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "5c647610-08d4-5d6f-9e57-6739e4e85c2d",
+                  "title": "T04: Patient account takeover through SIM swap",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker who already knows the patient's password ports the phone number to a new SIM and receives the SMS login code.",
+                  "mitigation": "Offer an authenticator-app TOTP or passkey as the second factor, query the carrier SIM-swap API and force re-verification after a recent SIM change, and notify the patient of every new-device login. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 805
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "MedBook Mobile App"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 6,
+            "id": "0a1638eb-6ee9-5223-a1f6-30ad7964d8a4",
+            "data": {
+              "type": "tm.Process",
+              "name": "MedBook Mobile App",
+              "description": "Patient app for registration, login, booking and lab result download.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "c7deb728-fb7d-505d-9f14-067416df5a1c",
+                  "title": "T05: Lab PDFs and session token stored in clear on the phone",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Downloaded PDFs and the session token sit unencrypted in app storage and can be read from a lost phone or an unencrypted backup.",
+                  "mitigation": "Keep tokens in iOS Keychain / Android Keystore, store PDFs only in the encrypted app sandbox excluded from backups, and require device PIN or biometrics to open the app. Principles: least privilege, defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1025,
+              "y": 160
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "API Log File"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 7,
+            "id": "82e7383b-4a75-5e8f-9c11-9bc47e75c3f8",
+            "data": {
+              "type": "tm.Store",
+              "name": "API Log File",
+              "description": "Text log on the API server disk recording every login and patient record view.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "c2658946-3199-525f-a13c-34babbae2c52",
+                  "title": "T06: Log on the API server can be edited or deleted",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Anyone who gets a shell on the API server, including an attacker covering their tracks, can remove the lines that record their logins and record views.",
+                  "mitigation": "Stream log events in real time to a separate append-only log service with WORM retention and hash chaining; the API host gets write-only credentials and cannot delete entries. Principles: audit, defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "123f19bc-93af-5d94-8d3b-7d40c8f5cf4f",
+                  "title": "T07: Log lines expose personal ID numbers and SMS codes",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Debug-style logging writes phone numbers, personal ID numbers and one-time codes into a file readable by every operator.",
+                  "mitigation": "Log only internal user and patient IDs, mask phone numbers, never log codes, passwords or tokens, and restrict log read access to the security team. Principle: least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "isALog": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1045,
+              "y": 340
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "API Server"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 8,
+            "id": "618a29e2-5fc8-51bc-a20f-95558570b905",
+            "data": {
+              "type": "tm.Process",
+              "name": "API Server",
+              "description": "Single backend serving the mobile app and the doctor portal: authentication, appointments, records and lab results.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "da7a6d1b-00be-5c86-80ec-db0b96206150",
+                  "title": "T08: Brute force of the 4-digit SMS code",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "With only 10,000 possible values, an attacker who has a password can script login attempts until the SMS code matches.",
+                  "mitigation": "Use 6-digit codes valid for 3 minutes, invalidate a code after 5 wrong attempts, and rate-limit verification per account and per IP address. Principle: fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "a7ba3d66-e10e-52d2-9462-0f209aa505ca",
+                  "title": "T09: Patient reads other patients' records by changing the ID (IDOR)",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "A logged-in patient changes the patient ID in a request such as /patients/{id}/results and receives another patient's data.",
+                  "mitigation": "Take the patient ID from the authenticated session, enforce an object-level authorization check in one central middleware on every endpoint, and deny by default when no rule matches. Principles: least privilege, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "15589d82-2e49-502f-920f-6828803ab228",
+                  "title": "T10: Any doctor can open any patient's full history",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Nothing limits a doctor to their own patients, so one account can browse the diagnoses of every patient in the clinic.",
+                  "mitigation": "Allow access only to patients with an appointment or referral to that doctor, require a written reason for break-glass access to anyone else, and review break-glass events weekly. Principles: least privilege, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "d929a243-234a-5afd-b5d1-7c26778ced7f",
+                  "title": "T11: SMS pumping and login floods",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Automated login and registration requests trigger thousands of paid SMS messages, draining the SMS budget and loading the API.",
+                  "mitigation": "Rate-limit SMS sends per phone number, IP and country prefix, add a CAPTCHA after 3 failed attempts, and set a daily spending cap with alerting at the SMS gateway. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1025,
+              "y": 590
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient Database"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 9,
+            "id": "20ae59c4-f75e-5f8c-a737-01c41b97ab1a",
+            "data": {
+              "type": "tm.Store",
+              "name": "Patient Database",
+              "description": "Names, personal ID numbers, diagnoses, appointments and doctor accounts.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "498db4d9-123a-53f0-a988-20971c3c0a52",
+                  "title": "T12: SQL injection dumps personal IDs and diagnoses",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "An injectable search parameter lets an attacker read the whole patient table, including personal ID numbers and diagnoses.",
+                  "mitigation": "Use parameterized queries through the ORM everywhere, connect with a least-privilege DB user that has no DDL rights, and encrypt the personal ID column with a key held outside the database. Principles: input validation, least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "bbee0462-685b-5823-af58-528511676084",
+                  "title": "T13: Diagnoses changed directly in the database",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "An attacker or insider holding database credentials edits diagnoses or appointments outside the application, leaving no application trace.",
+                  "mitigation": "Remove direct human write access in production (break-glass only), give the API and the admin panel separate DB roles limited to their tables, and copy every row change to the audit log with a trigger. Principles: least privilege, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1045,
+              "y": 800
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Admin Panel (/admin)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 10,
+            "id": "abccaf23-ce47-5b5d-9419-32b439e9d897",
+            "data": {
+              "type": "tm.Process",
+              "name": "Admin Panel (/admin)",
+              "description": "Web panel at /admin where clinic staff manage doctor accounts. Currently reachable from the Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "bd8c27f2-907b-5802-a90d-f98c43f1b763",
+                  "title": "T14: Outsider creates a doctor account through /admin",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Because /admin is exposed to the whole Internet, any weakness in its login lets an outsider create a doctor account with access to all patient data.",
+                  "mitigation": "Move /admin off the public Internet onto a separate host reachable only over the clinic VPN or an IP allow-list, require FIDO2 MFA, and require a second staff approval before a new doctor account becomes active. Principles: least privilege, defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "admin"
+            }
+          },
+          {
+            "position": {
+              "x": 1575,
+              "y": 190
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Lab Result PDFs"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 11,
+            "id": "dd54b88d-228c-52e2-89e4-c46c7e815a98",
+            "data": {
+              "type": "tm.Store",
+              "name": "Lab Result PDFs",
+              "description": "Cloud object storage bucket holding uploaded lab result PDFs.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "f855510d-88c7-5398-a920-0d117a2544b9",
+                  "title": "T15: Direct download links work for anyone who has them",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The app shows a permanent direct link, so anyone who obtains it from a forwarded message, browser history or proxy log can download the PDF without logging in.",
+                  "mitigation": "Keep the bucket private, issue pre-signed URLs valid for 5 minutes only after the API checks the patient's session, and use random, non-guessable object keys. Principles: fail-safe defaults, least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1585,
+              "y": 440
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "SMS Gateway"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 12,
+            "id": "05f52f51-c54b-5636-a84d-05b622810603",
+            "data": {
+              "type": "tm.Actor",
+              "name": "SMS Gateway",
+              "description": "External SMS provider that delivers login codes and appointment reminders.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 13,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "login + patient lookup",
+              "description": "Doctor enters credentials and searches for a patient inside the clinic.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Browser UI (local)",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "1b9515d7-6807-5e2e-8706-607272d6668e",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "login + patient lookup"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "c6b5bc38-2c3c-5610-ac61-fa3e3bead064"
+            },
+            "target": {
+              "cell": "2bc803ac-7a1c-5fcb-996e-a5f5e4e74906"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 14,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "history request, PDF upload",
+              "description": "Portal calls the API over the Internet to read history and upload lab PDFs. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (TLS 1.3)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "8fa1d422-f8f7-5cef-b95d-ca3a6a70ef4d",
+            "labels": [
+              {
+                "position": 0.3136,
+                "attrs": {
+                  "label": {
+                    "text": "history request, PDF upload"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "2bc803ac-7a1c-5fcb-996e-a5f5e4e74906"
+            },
+            "target": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 205
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 15,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "patient history",
+              "description": "Patient history and diagnoses returned to the portal. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (TLS 1.3)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "fe6b8890-1c5e-57a6-81cf-611645cf900b",
+            "labels": [
+              {
+                "position": 0.5892,
+                "attrs": {
+                  "label": {
+                    "text": "patient history"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "target": {
+              "cell": "2bc803ac-7a1c-5fcb-996e-a5f5e4e74906"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 340
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 16,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "doctor account management",
+              "description": "Clinic staff create, edit and disable doctor accounts over the public Internet. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "d0a7ff14-e8c5-5ca1-8ff3-a934d77cc8ca",
+            "labels": [
+              {
+                "position": 0.5309,
+                "attrs": {
+                  "label": {
+                    "text": "doctor account management"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "7c55e004-a726-5af3-8984-510c32c54217"
+            },
+            "target": {
+              "cell": "abccaf23-ce47-5b5d-9419-32b439e9d897"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 560
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 17,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "password + SMS code",
+              "description": "Patient types the password and the 4-digit SMS code into the app.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Touch input (local)",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "da01fcd9-4953-5cba-8b84-ecb6b2d218af",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "password + SMS code"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "529c3e42-5e75-5943-8e13-8e08172ef442"
+            },
+            "target": {
+              "cell": "0a1638eb-6ee9-5223-a1f6-30ad7964d8a4"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 18,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "login request, booking",
+              "description": "Login (password + code), booking and lab-list requests from the app. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (TLS 1.3)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "43ebb409-df15-5a3e-af98-7a0a56e41cc4",
+                  "title": "T16: Login request intercepted through an evil-twin hotspot",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "On café or clinic guest Wi-Fi, a snooper running a rogue access point can read the login request if the app accepts any certificate.",
+                  "mitigation": "Allow TLS 1.3 only, pin the API certificate public key in the app, reject user-installed CAs, and enable HSTS on the API domain. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "076f35db-9691-5145-972b-30d2911ee8e9",
+            "labels": [
+              {
+                "position": 0.3626,
+                "attrs": {
+                  "label": {
+                    "text": "login request, booking"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0a1638eb-6ee9-5223-a1f6-30ad7964d8a4"
+            },
+            "target": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 690
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 19,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "appointments + PDF link",
+              "description": "Appointment list and the direct download link to each lab PDF. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (TLS 1.3)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "07ce62be-41ce-5ac4-86c3-19c33d5a1320",
+            "labels": [
+              {
+                "position": 0.74,
+                "attrs": {
+                  "label": {
+                    "text": "appointments + PDF link"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "target": {
+              "cell": "0a1638eb-6ee9-5223-a1f6-30ad7964d8a4"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 820
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 20,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "login & view events",
+              "description": "Every login and record view is appended to the log file on the same server.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Local file write",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "3943eaa7-4b0d-5943-bd17-1c395ed9158f",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "login & view events"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "target": {
+              "cell": "82e7383b-4a75-5e8f-9c11-9bc47e75c3f8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 21,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "record query",
+              "description": "Reads and writes of patient records and appointments.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "e811b2fd-ae6b-5740-995a-dcb121638c39",
+            "labels": [
+              {
+                "position": 0.5255,
+                "attrs": {
+                  "label": {
+                    "text": "record query"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "target": {
+              "cell": "20ae59c4-f75e-5f8c-a737-01c41b97ab1a"
+            },
+            "vertices": [
+              {
+                "x": 1035,
+                "y": 540
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 22,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "patient records",
+              "description": "Patient records returned to the API.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "5dcdcd15-ce31-5998-860b-64f673726a71",
+            "labels": [
+              {
+                "position": 0.4421,
+                "attrs": {
+                  "label": {
+                    "text": "patient records"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "20ae59c4-f75e-5f8c-a737-01c41b97ab1a"
+            },
+            "target": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "vertices": [
+              {
+                "x": 1205,
+                "y": 545
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 23,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "doctor account changes",
+              "description": "Admin panel writes doctor account changes to the database.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "a798cd0e-afe4-58ce-af13-b3f768fe0e55",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "doctor account changes"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "abccaf23-ce47-5b5d-9419-32b439e9d897"
+            },
+            "target": {
+              "cell": "20ae59c4-f75e-5f8c-a737-01c41b97ab1a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 24,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "store lab PDF",
+              "description": "API uploads lab PDFs to the cloud storage provider. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (S3 API)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "9184d843-5b8c-533a-9c3e-553a9f0aa377",
+            "labels": [
+              {
+                "position": 0.36,
+                "attrs": {
+                  "label": {
+                    "text": "store lab PDF"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "target": {
+              "cell": "dd54b88d-228c-52e2-89e4-c46c7e815a98"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 25,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "send code / reminder",
+              "description": "API asks the SMS gateway to send a login code or appointment reminder. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (REST)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "53ae73d6-de4d-5570-9020-0cd5300e36a6",
+                  "title": "T17: SMS gateway outage blocks every login",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "If the single SMS provider is unreachable or throttles MedBook, no patient can receive a code and nobody can log in.",
+                  "mitigation": "Configure a second SMS provider with automatic failover, use short timeouts with retries, and offer an authenticator-app factor that does not depend on SMS. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "9fbcbbb1-416d-5db8-a976-1c36b19e7d2a",
+            "labels": [
+              {
+                "position": 0.34,
+                "attrs": {
+                  "label": {
+                    "text": "send code / reminder"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "618a29e2-5fc8-51bc-a20f-95558570b905"
+            },
+            "target": {
+              "cell": "05f52f51-c54b-5636-a84d-05b622810603"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 26,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SMS login code, reminder",
+              "description": "Code and reminder delivered by the mobile network to the patient's phone. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "SMS (GSM)",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "fb41e9fe-ca7d-5d6e-860c-67067e8ef8a5",
+                  "title": "T18: SMS codes read in the mobile network",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "SMS travels without end-to-end encryption, so SS7 abuse or malware with SMS permission can read the login code.",
+                  "mitigation": "Treat SMS as a weak factor: offer TOTP or passkeys, bind each code to the login session and device, and keep message text free of patient details. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "bd5f1950-56b6-5425-ac08-fc71b671e0b5",
+            "labels": [
+              {
+                "position": 0.52,
+                "attrs": {
+                  "label": {
+                    "text": "SMS login code, reminder"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "05f52f51-c54b-5636-a84d-05b622810603"
+            },
+            "target": {
+              "cell": "529c3e42-5e75-5943-8e13-8e08172ef442"
+            },
+            "vertices": [
+              {
+                "x": 1670,
+                "y": 1110
+              },
+              {
+                "x": 155,
+                "y": 1110
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 27,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "lab PDF download (direct link)",
+              "description": "App downloads the PDF straight from cloud storage using the direct link. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "78dd2f6c-2e60-52ac-a35f-e012ff11adc7",
+            "labels": [
+              {
+                "position": 0.36,
+                "attrs": {
+                  "label": {
+                    "text": "lab PDF download (direct link)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0a1638eb-6ee9-5223-a1f6-30ad7964d8a4"
+            },
+            "target": {
+              "cell": "dd54b88d-228c-52e2-89e4-c46c7e815a98"
+            },
+            "vertices": [
+              {
+                "x": 640,
+                "y": 1045
+              },
+              {
+                "x": 1460,
+                "y": 1045
+              },
+              {
+                "x": 1460,
+                "y": 290
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Course Instructor",
+    "threatTop": 18
+  }
+}

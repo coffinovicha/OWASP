@@ -1,0 +1,1461 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "CampusPay - University Portal with Tuition Payments",
+    "owner": "Student Name",
+    "description": "Threat model of CampusPay, a university portal where students see grades, register for courses and pay tuition through an external bank gateway, lecturers enter and export grades, and the registrar can change any grade. Modelled before development starts, using STRIDE per element.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "CampusPay - STRIDE data-flow diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "description": "Level-1 DFD of CampusPay with trust boundaries and STRIDE threats.",
+        "cells": [
+          {
+            "position": {
+              "x": 840,
+              "y": 120
+            },
+            "size": {
+              "width": 560,
+              "height": 900
+            },
+            "attrs": {
+              "label": {
+                "text": "University Data Centre"
+              },
+              "headerText": {
+                "text": "University Data Centre"
+              },
+              "text": {
+                "text": "University Data Centre"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "a13754ca-ddc8-5ea1-afd8-4fc32f57c7aa",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "University Data Centre",
+              "description": "University-operated servers hosting the CampusPay web application, callback handler, export service and student database.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1520,
+              "y": 120
+            },
+            "size": {
+              "width": 300,
+              "height": 220
+            },
+            "attrs": {
+              "label": {
+                "text": "Bank Network"
+              },
+              "headerText": {
+                "text": "Bank Network"
+              },
+              "text": {
+                "text": "Bank Network"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "8ffcb7f1-3fa7-5cf0-955c-11950b96d1ad",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Bank Network",
+              "description": "The bank's payment gateway, operated by a third party.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1520,
+              "y": 780
+            },
+            "size": {
+              "width": 300,
+              "height": 240
+            },
+            "attrs": {
+              "label": {
+                "text": "Lecturer Laptop"
+              },
+              "headerText": {
+                "text": "Lecturer Laptop"
+              },
+              "text": {
+                "text": "Lecturer Laptop"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "2002e3aa-cc59-52ce-835c-e2cb0f253c4a",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Lecturer Laptop",
+              "description": "Lecturers' own laptops, outside university control, where exported Excel files end up.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 210
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Student"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "id": "97fc15ab-d587-5102-86d2-4e8f17a0b6ae",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Student",
+              "description": "Student who logs in with university email and password from any browser to see grades, register and pay.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "9b5d2753-241c-5f63-ac29-e5667c1cde0a",
+                  "title": "T01: Credential stuffing against student accounts",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Attackers replay leaked email/password pairs and log in as students who reused their passwords elsewhere.",
+                  "mitigation": "Add MFA through the university SSO (TOTP or passkey), block known-breached passwords at sign-up and reset, and rate-limit login attempts per account and per IP. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 520
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Lecturer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 3,
+            "id": "f0d36f37-7dce-5bc3-9c61-caef4fc33588",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Lecturer",
+              "description": "Lecturer who logs in the same way as students, enters grades for their courses and exports grade lists.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "96c278c4-5b2a-5854-99f6-ff4c3540c4f7",
+                  "title": "T02: Lecturer denies changing a grade",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A lecturer claims a disputed grade change was made by someone else, and the system keeps only the current grade value.",
+                  "mitigation": "Store every grade change with user ID, old and new value, timestamp and IP in an append-only grade history table, and ask for re-authentication when a grade sheet is submitted. Principle: audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 830
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Registrar"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 4,
+            "id": "ef7b88c6-6157-5da1-befe-a1c7bd9ed82d",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Registrar",
+              "description": "Registrar (administrator) who can change any grade through the same web application.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "d4dda948-f530-5e15-877c-9a7ec6d097a7",
+                  "title": "T03: Phished registrar account changes grades",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker phishes the registrar's email password and, with it, gains the power to change any grade in the university.",
+                  "mitigation": "Require FIDO2 keys for registrar accounts, allow registrar functions only from the university network or VPN, and notify the lecturer of record whenever the registrar changes a grade. Principles: defense in depth, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 925,
+              "y": 485
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "CampusPay Web App"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "f1720cf2-1b0c-5f15-99c9-0b0464522f12",
+            "data": {
+              "type": "tm.Process",
+              "name": "CampusPay Web App",
+              "description": "Web application serving login, grades, registration, payment page and grade editing for all roles.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "cd6b7b32-aa29-5fb0-9dba-fbb8cbf2dabf",
+                  "title": "T04: Role flag in the session cookie edited to 'registrar'",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Because the role is read from the cookie, any logged-in user can change the flag in the browser and gain the registrar's power to change any grade.",
+                  "mitigation": "Use server-side sessions: the cookie carries only a random session ID, the role is loaded from the database on each request, and every grade endpoint checks it. Principles: least privilege, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "0f6b036f-83f5-55f4-bab5-d6cd23e24a45",
+                  "title": "T05: Lecturer edits grades in courses they do not teach",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "A lecturer changes the course ID in the grade-entry request and writes grades for another lecturer's course.",
+                  "mitigation": "Check on the server that the lecturer is the assigned teacher for that course and term before every read or write, and lock the grade sheet once it is submitted. Principles: least privilege, input validation.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "a2b668a2-ffb3-56d1-9998-567f0f116b62",
+                  "title": "T06: Password-reset token guessed or reused",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Predictable or long-lived reset tokens let an attacker reset another user's password and log in as them.",
+                  "mitigation": "Generate 128-bit random single-use tokens that expire after 15 minutes, invalidate all sessions after a reset, and email the user when the password changes. Principle: fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "2137e078-5d72-5552-8d58-4c6186997f58",
+                  "title": "T07: Lockouts and floods on registration and payment deadlines",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "An attacker triggers account lockouts or floods the portal during registration week so students miss registration or payment deadlines.",
+                  "mitigation": "Use progressive delays instead of hard lockouts, put the portal behind a WAF/CDN with per-IP rate limits, and autoscale the web tier before known deadline days. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": true,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1045,
+              "y": 175
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment Callback Handler"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 6,
+            "id": "40cc90df-be59-5a19-9c90-754b758112fd",
+            "data": {
+              "type": "tm.Process",
+              "name": "Payment Callback Handler",
+              "description": "Public endpoint that receives the gateway's 'payment successful' callback with student ID and amount.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "160839e0-77a8-5254-8800-040b92044b18",
+                  "title": "T08: Callback amount or student ID changed or replayed",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "A valid callback is replayed for a second student, or a partial payment is reported as full, because the handler trusts the values it receives.",
+                  "mitigation": "Create each payment as a server-side order (order ID, student, expected amount), accept a callback only if it matches an open order exactly, and mark order IDs as used to block replays. Principles: input validation, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "419dc29b-3b4d-59ea-931e-950ed07f451b",
+                  "title": "T09: Disputed payments cannot be proven",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "When a student says they paid, or the bank disputes a payment, CampusPay has no record of what the gateway actually sent.",
+                  "mitigation": "Keep the raw signed callback, gateway transaction ID and timestamps in an append-only payment ledger and reconcile it daily against the bank settlement file. Principle: audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": true,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 925,
+              "y": 810
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Grade Export Service"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 7,
+            "id": "3cf315cc-6efa-594e-8577-6e8e9bbcc390",
+            "data": {
+              "type": "tm.Process",
+              "name": "Grade Export Service",
+              "description": "Generates Excel grade lists that lecturers download to their own laptops.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "569d3832-6ca7-5018-a94e-5656ec14525a",
+                  "title": "T10: Export contains more data than the lecturer needs",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "The export includes personal ID numbers, contact details and other sections' students, which then leave the university on a personal laptop.",
+                  "mitigation": "Export only student number, name and grade for the lecturer's own sections, and watermark each file with the lecturer's name and export time. Principle: least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1175,
+              "y": 520
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Student Database"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 8,
+            "id": "a2717e32-27c2-5c74-bed9-54c51f7ddfcb",
+            "data": {
+              "type": "tm.Store",
+              "name": "Student Database",
+              "description": "Personal data, grades, course registrations and payment status.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "7b0fcd72-0cfb-51c1-99f8-3065a9fd3169",
+                  "title": "T11: SQL injection dumps student records",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "An injectable search or filter parameter lets an attacker read personal data, grades and payment status for all students.",
+                  "mitigation": "Use parameterized queries everywhere, connect with a least-privilege DB user without DDL rights, and encrypt personal ID numbers at column level. Principles: input validation, least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "9345d6de-c076-520b-ae0b-7ba4fbb74843",
+                  "title": "T12: Grades or payment status changed directly in the database",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Anyone with database credentials can rewrite grades or mark tuition as paid without going through the application.",
+                  "mitigation": "Give each component its own DB role (the callback handler may update only payment status), remove direct human write access, and copy every change to a grade and payment history table via triggers. Principles: least privilege, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1585,
+              "y": 190
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Bank Payment Gateway"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 9,
+            "id": "03974fff-1edb-5620-9bb0-832b1b67b5ba",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Bank Payment Gateway",
+              "description": "External bank gateway that takes the card payment and sends a success callback to CampusPay.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "f01f966b-a114-5769-a340-e42f9cdc5fe9",
+                  "title": "T13: Forged 'payment successful' callback",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker who finds the callback URL posts a fake success message as if it came from the bank and marks tuition as paid without paying.",
+                  "mitigation": "Verify an HMAC signature (or mutual TLS) on every callback, accept callbacks only from the gateway's published IP ranges, and confirm the transaction through the gateway's server-to-server status API before updating the database. Principles: defense in depth, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1585,
+              "y": 660
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Email Service"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 10,
+            "id": "9fbf5981-75d9-56b1-9d93-29f7b95758f7",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Email Service",
+              "description": "External email provider that delivers password-reset links and grade notifications.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1575,
+              "y": 900
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Exported Grade Files"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 11,
+            "id": "5dc2f0fe-ef19-5bdb-b2e5-3bdc361e8e34",
+            "data": {
+              "type": "tm.Store",
+              "name": "Exported Grade Files",
+              "description": "Excel grade lists stored on the lecturer's personal laptop.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "8caa1e45-fa38-517c-bc0c-4c132a3dd8d0",
+                  "title": "T14: Grade lists leak from lost or shared laptops",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Excel files on personal laptops are copied to USB sticks, cloud drives and email, or lost with the laptop, outside any university control.",
+                  "mitigation": "Prefer in-portal grade views; where export is needed, issue password-protected files that expire, require full-disk encryption on any device used for exports, and log every export. Principles: least privilege, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 12,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "login (email + password)",
+              "description": "Student credentials sent from any browser. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "0ffdc16f-c480-5b9e-b3ba-f4cb300d5167",
+                  "title": "T15: Password or session cookie sniffed on campus Wi-Fi",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Without HSTS and the Secure cookie flag, a snooper on campus Wi-Fi can strip HTTPS on the first request or capture the session cookie.",
+                  "mitigation": "Serve HTTPS only with HSTS preload, set Secure, HttpOnly and SameSite=Lax on cookies, and disable TLS below 1.2. Principles: defense in depth, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "4460b9cb-5874-5dc2-8dfa-995447251499",
+            "labels": [
+              {
+                "position": 0.6334,
+                "attrs": {
+                  "label": {
+                    "text": "login (email + password)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "97fc15ab-d587-5102-86d2-4e8f17a0b6ae"
+            },
+            "target": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 330
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 13,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "grades, payment page, session cookie",
+              "description": "Pages returned to the student, plus the session cookie that carries the role flag. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "6a040280-545b-5ca1-81e3-d69ba9cca283",
+            "labels": [
+              {
+                "position": 0.3056,
+                "attrs": {
+                  "label": {
+                    "text": "grades, payment page, session cookie"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "target": {
+              "cell": "97fc15ab-d587-5102-86d2-4e8f17a0b6ae"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 440
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 14,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "card payment",
+              "description": "Student is redirected to the bank page and pays by card. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (bank page)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "8b9c4aab-bd11-52b7-811d-93b8a22f43db",
+            "labels": [
+              {
+                "position": 0.35,
+                "attrs": {
+                  "label": {
+                    "text": "card payment"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "97fc15ab-d587-5102-86d2-4e8f17a0b6ae"
+            },
+            "target": {
+              "cell": "03974fff-1edb-5620-9bb0-832b1b67b5ba"
+            },
+            "vertices": [
+              {
+                "x": 155,
+                "y": 90
+              },
+              {
+                "x": 1670,
+                "y": 90
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 15,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "login + grade entry",
+              "description": "Lecturer logs in and submits grades for a course. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "ba5ba806-0abd-5952-9c22-1b0424661d22",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "login + grade entry"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f0d36f37-7dce-5bc3-9c61-caef4fc33588"
+            },
+            "target": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 16,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "grade change (role flag)",
+              "description": "Registrar changes a grade; authorization relies on the role flag in the cookie. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "b3a45e73-c408-5263-9c62-0e3c9b4a7635",
+            "labels": [
+              {
+                "position": 0.6508,
+                "attrs": {
+                  "label": {
+                    "text": "grade change (role flag)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "ef7b88c6-6157-5da1-befe-a1c7bd9ed82d"
+            },
+            "target": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 760
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 17,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "payment callback (student ID, amount)",
+              "description": "Gateway tells CampusPay that a payment succeeded. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS POST",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "628d915a-2e96-58d1-8a7f-4de1320ce664",
+                  "title": "T16: Lost callback leaves a paid student marked unpaid",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "If the callback is dropped or blocked, the student stays 'unpaid' and can be blocked from registration even though the money arrived.",
+                  "mitigation": "Poll the gateway status API for orders still pending after 10 minutes, retry from a queue, and never block registration automatically on a missing callback without manual review. Principle: fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "5d93ecd2-2b76-5dbe-9bb9-ac7412b6daf8",
+            "labels": [
+              {
+                "position": 0.75,
+                "attrs": {
+                  "label": {
+                    "text": "payment callback (student ID, amount)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "03974fff-1edb-5620-9bb0-832b1b67b5ba"
+            },
+            "target": {
+              "cell": "40cc90df-be59-5a19-9c90-754b758112fd"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 18,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "update payment status",
+              "description": "Callback handler marks the student's tuition as paid.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "7c07e586-8e2e-54f4-828a-c0aa8e67c834",
+            "labels": [
+              {
+                "position": 0.42,
+                "attrs": {
+                  "label": {
+                    "text": "update payment status"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "40cc90df-be59-5a19-9c90-754b758112fd"
+            },
+            "target": {
+              "cell": "a2717e32-27c2-5c74-bed9-54c51f7ddfcb"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 19,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "grade & profile queries",
+              "description": "Reads and writes of grades, registrations and profile data.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "8b665a50-c024-57fa-92d4-1461bc066088",
+            "labels": [
+              {
+                "position": 0.4497,
+                "attrs": {
+                  "label": {
+                    "text": "grade & profile queries"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "target": {
+              "cell": "a2717e32-27c2-5c74-bed9-54c51f7ddfcb"
+            },
+            "vertices": [
+              {
+                "x": 1125,
+                "y": 465
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 20,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "student records",
+              "description": "Student records returned to the web application.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "29c0966f-fb8e-5c4f-8f4d-5af693d53acc",
+            "labels": [
+              {
+                "position": 0.2783,
+                "attrs": {
+                  "label": {
+                    "text": "student records"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "a2717e32-27c2-5c74-bed9-54c51f7ddfcb"
+            },
+            "target": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "vertices": [
+              {
+                "x": 1205,
+                "y": 645
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 21,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "reset link, grade notice",
+              "description": "Web app submits reset links and grade notifications to the email provider. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "SMTP over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "4e4a426f-26f3-557b-b9f6-eb0a3485b6ec",
+            "labels": [
+              {
+                "position": 0.5046,
+                "attrs": {
+                  "label": {
+                    "text": "reset link, grade notice"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "target": {
+              "cell": "9fbf5981-75d9-56b1-9d93-29f7b95758f7"
+            },
+            "vertices": [
+              {
+                "x": 1300,
+                "y": 780
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 22,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "password-reset email",
+              "description": "Reset link and notifications delivered to the student's mailbox. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "SMTP / IMAP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "a741d6a7-4641-5a2b-ae67-f070853c033c",
+                  "title": "T17: Password-reset link exposed in transit or in the mailbox",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Email may travel between providers without TLS and stays in the inbox, so anyone with mailbox access or a leaked Referer header can use the reset link.",
+                  "mitigation": "Make reset tokens single-use with a 15-minute expiry, set Referrer-Policy: no-referrer on the reset page, and require the second factor after a password reset. Principles: fail-safe defaults, defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "27e0e43a-1fb6-5d8f-8f3b-425016472a9e",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "password-reset email"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "9fbf5981-75d9-56b1-9d93-29f7b95758f7"
+            },
+            "target": {
+              "cell": "97fc15ab-d587-5102-86d2-4e8f17a0b6ae"
+            },
+            "vertices": [
+              {
+                "x": 1470,
+                "y": 640
+              },
+              {
+                "x": 1470,
+                "y": 45
+              },
+              {
+                "x": 60,
+                "y": 45
+              },
+              {
+                "x": 60,
+                "y": 250
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 23,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "export request + grade list",
+              "description": "Web app passes the export request and the course grade list it read from the database.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Internal RPC",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "9bffcf18-f4ce-529c-bfeb-674e33509cfa",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "export request + grade list"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f1720cf2-1b0c-5f15-99c9-0b0464522f12"
+            },
+            "target": {
+              "cell": "3cf315cc-6efa-594e-8577-6e8e9bbcc390"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 24,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Excel grade list download",
+              "description": "Excel file downloaded to the lecturer's own laptop. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS download",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "41292d33-0bca-5c0e-bb94-ed24da23408d",
+            "labels": [
+              {
+                "position": 0.35,
+                "attrs": {
+                  "label": {
+                    "text": "Excel grade list download"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "3cf315cc-6efa-594e-8577-6e8e9bbcc390"
+            },
+            "target": {
+              "cell": "5dc2f0fe-ef19-5bdb-b2e5-3bdc361e8e34"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Course Instructor",
+    "threatTop": 17
+  }
+}

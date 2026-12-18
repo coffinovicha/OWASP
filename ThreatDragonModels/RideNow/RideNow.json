@@ -1,0 +1,1755 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "RideNow - Taxi Ordering App",
+    "owner": "Student Name",
+    "description": "Threat model of RideNow, a taxi platform where passengers order rides and pay with a saved card, drivers stream their GPS position from a driver app, a matching service assigns drivers, and support staff handle refunds and account blocks. Modelled before development starts, using STRIDE per element.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "RideNow - STRIDE data-flow diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "description": "Level-1 DFD of RideNow with trust boundaries and STRIDE threats.",
+        "cells": [
+          {
+            "position": {
+              "x": 30,
+              "y": 80
+            },
+            "size": {
+              "width": 580,
+              "height": 240
+            },
+            "attrs": {
+              "label": {
+                "text": "Passenger Phone"
+              },
+              "headerText": {
+                "text": "Passenger Phone"
+              },
+              "text": {
+                "text": "Passenger Phone"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "c64490b5-1980-598e-bd3f-c42de01a65d6",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Passenger Phone",
+              "description": "Passenger's own smartphone running the RideNow passenger app.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 430
+            },
+            "size": {
+              "width": 580,
+              "height": 240
+            },
+            "attrs": {
+              "label": {
+                "text": "Support Office Network"
+              },
+              "headerText": {
+                "text": "Support Office Network"
+              },
+              "text": {
+                "text": "Support Office Network"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "f5a01f09-4712-5bb5-9e96-74c63544e63d",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Support Office Network",
+              "description": "RideNow internal office network where the support dashboard is used.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 780
+            },
+            "size": {
+              "width": 580,
+              "height": 240
+            },
+            "attrs": {
+              "label": {
+                "text": "Driver Phone"
+              },
+              "headerText": {
+                "text": "Driver Phone"
+              },
+              "text": {
+                "text": "Driver Phone"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "864c7312-6b32-520c-a3ad-6952d0637d99",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Driver Phone",
+              "description": "Driver's own smartphone running the driver app.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 840,
+              "y": 120
+            },
+            "size": {
+              "width": 560,
+              "height": 900
+            },
+            "attrs": {
+              "label": {
+                "text": "RideNow Cloud Backend"
+              },
+              "headerText": {
+                "text": "RideNow Cloud Backend"
+              },
+              "text": {
+                "text": "RideNow Cloud Backend"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "7eeffcb2-dced-5f72-997b-f54379eb8df8",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "RideNow Cloud Backend",
+              "description": "RideNow-operated cloud environment: trip API, matching service and trip database.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 160
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Passenger"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "id": "d1dea580-18de-56c2-951d-faf41d72bf65",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Passenger",
+              "description": "Registers by phone number, saves a bank card and orders trips.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "9ffd1a52-1bfd-5080-a258-c22dcf015ec1",
+                  "title": "T01: Passenger account taken over through the phone number",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "The account is tied only to a phone number, so an attacker who SIM-swaps or recycles that number logs in and rides on the victim's saved card.",
+                  "mitigation": "Bind the account to a device key, require 3-D Secure or CVV re-entry when the saved card is used from a new device, and require extra verification if the carrier reports a recent SIM change. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "79e98245-8dc1-5814-be75-6cd093850a49",
+                  "title": "T02: Passenger denies ordering a trip",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A passenger disputes a completed trip with the bank, and RideNow cannot show that the order really came from them.",
+                  "mitigation": "Record each order with account ID, device ID, pickup GPS, server time and the driver's start/end confirmation, keep receipts for 18 months, and use 3-D Secure when the card is saved. Principle: audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 125
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Passenger App"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "id": "9644522d-1434-5867-8e78-2c87e2289c36",
+            "data": {
+              "type": "tm.Process",
+              "name": "Passenger App",
+              "description": "Mobile app for registration, card saving, price calculation and trip ordering.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "03995263-7659-5082-9e75-e39abb1f4df0",
+                  "title": "T03: Session token and trip history readable on the phone",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "The app keeps its session token and past routes in plain storage, readable from a rooted phone or an unencrypted backup.",
+                  "mitigation": "Keep tokens in iOS Keychain / Android Keystore, store trip history only in the encrypted app sandbox excluded from backups, and expire sessions after 30 days of inactivity. Principle: least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 510
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Support Staff"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 4,
+            "id": "d4d3e115-e3ca-5aa2-81ce-ca9a53c69a98",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Support Staff",
+              "description": "Support employees who look up trips, refund money and block accounts.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "e0b755a2-a98d-51e1-9591-2331b5801a2b",
+                  "title": "T04: Support employee denies issuing a refund or block",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A support employee claims a suspicious refund or account block was made by a colleague, and the dashboard keeps no per-person history.",
+                  "mitigation": "Use personal SSO accounts only, log every dashboard action with employee ID, reason code and before/after values to an append-only audit store, and review refunds daily. Principle: audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 475
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Support Dashboard"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "840a98bc-b985-5ea7-9d6a-11b271dcdfff",
+            "data": {
+              "type": "tm.Process",
+              "name": "Support Dashboard",
+              "description": "Internal web dashboard to view trips, issue refunds and block passenger or driver accounts.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "5e788b93-5742-53d4-bdaa-050ea1338146",
+                  "title": "T05: Any support employee can refund unlimited money",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Every support account can refund any amount to any account and block anyone, so one employee has the full power of the platform.",
+                  "mitigation": "Split roles (viewer, agent, supervisor), cap agent refunds at 50 GEL per trip, allow refunds only to the original payment token, and require supervisor approval above the cap. Principles: least privilege, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "88fea766-5fc3-5ced-8d14-4abe59246c9b",
+                  "title": "T06: Stolen support credentials used on the dashboard",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "A phished support password lets an outsider log in to the dashboard as that employee.",
+                  "mitigation": "Require SSO with phishing-resistant MFA and allow dashboard access only from the office network or company VPN on managed devices. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "support"
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 860
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Driver"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 6,
+            "id": "5bb88be6-2d08-5084-9769-88418e5f8ec3",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Driver",
+              "description": "Registered driver who receives and accepts trip offers.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "05f1ba71-a3a9-5ab3-9749-5170f65aa9ea",
+                  "title": "T07: Unvetted person drives using a registered driver's account",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "A registered driver lends or sells the account, so passengers ride with someone who never passed checks.",
+                  "mitigation": "Run random selfie liveness checks against the licence photo at shift start, bind the account to one device, and let passengers report a driver who does not match the profile photo. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 825
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Driver App"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 7,
+            "id": "f945bcfe-7f18-5b11-bc8b-d896af485ff3",
+            "data": {
+              "type": "tm.Process",
+              "name": "Driver App",
+              "description": "Driver app that sends GPS position every 5 seconds and shows trip offers.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "abf9da7d-4b62-5a47-a6cb-4cbcac3e0cc9",
+                  "title": "T08: Modified driver app sends fake GPS positions",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "A driver uses a mock-location tool or patched app to appear nearest to valuable pickups or to inflate trip distance.",
+                  "mitigation": "Check location plausibility on the server (speed, jumps, road snapping), require Play Integrity / App Attest tokens, and flag drivers whose GPS track disagrees with the maps route. Principles: input validation, defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1045,
+              "y": 175
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Trip API"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 8,
+            "id": "0b204777-8c6e-57d4-b179-f79a3d84ff02",
+            "data": {
+              "type": "tm.Process",
+              "name": "Trip API",
+              "description": "Backend API that receives trip orders, stores trips, and calls the payment provider for charges and refunds.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "6a644b3c-8460-5b89-9bb7-030deb910615",
+                  "title": "T09: Passenger sets their own trip price",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "The price is calculated in the passenger app and accepted by the server, so a modified app or replayed request can order any trip for 1 GEL.",
+                  "mitigation": "Calculate the price on the server from the maps route and the tariff, return it as a signed quote valid for 2 minutes, and reject any order whose price does not match the quote. Principles: input validation, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "54b9b24d-c294-561b-a368-d54a1dce950f",
+                  "title": "T10: Passenger views or cancels other passengers' trips",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Changing the trip ID in /trips/{id} returns another passenger's route and phone number or lets the attacker cancel it.",
+                  "mitigation": "Check trip ownership on the server for every request, use random UUID trip IDs, and deny by default. Principles: least privilege, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "8b86e884-c3a8-5d3c-a2b0-fa4020ffd1ef",
+                  "title": "T11: Fake orders keep drivers busy",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Bot accounts order and cancel trips in bulk so that real passengers find no free drivers.",
+                  "mitigation": "Rate-limit orders per account, device and card token, charge a cancellation fee after driver acceptance, and score new accounts for fraud before matching. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": true,
+              "handlesGoodsOrServices": true,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1180,
+              "y": 480
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Trip Database"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 9,
+            "id": "b8e1e4aa-cfed-5733-9a65-ed3ed10d6551",
+            "data": {
+              "type": "tm.Store",
+              "name": "Trip Database",
+              "description": "Passengers, drivers, routes, prices, ratings and payment tokens.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "22abd544-b717-558a-8445-8cfc82cbe6fb",
+                  "title": "T12: Trip history reveals home and work addresses",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "An SQL injection or leaked backup exposes every passenger's routes, which reveal where they live and work.",
+                  "mitigation": "Use parameterized queries and least-privilege DB users per service, encrypt route columns at rest, and aggregate routes older than 12 months. Principles: input validation, least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "e389eb07-16e8-521e-8056-1211bef574e7",
+                  "title": "T13: Ratings and prices altered in the database",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "A compromised service or insider with DB access changes driver ratings or completed trip prices.",
+                  "mitigation": "Give each service a DB role limited to its own tables, forbid direct human writes in production, and record every update to ratings and prices in a history table via triggers. Principles: least privilege, audit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1045,
+              "y": 760
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Matching Service"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 10,
+            "id": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99",
+            "data": {
+              "type": "tm.Process",
+              "name": "Matching Service",
+              "description": "Picks the nearest free driver from the location stream and sets the price.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "4844a17c-bd4e-5503-9f8b-da75556876b5",
+                  "title": "T14: Exact pickup location sent to drivers before acceptance",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Trip offers broadcast the passenger's exact address and phone number to several candidate drivers, most of whom never take the trip.",
+                  "mitigation": "Show only the approximate area until a driver accepts, hide phone numbers behind a call-masking service, and delete location details from the offer after the trip. Principle: least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "8ab2935a-9911-55c6-b297-35dea5cf810a",
+                  "title": "T15: Location update flood overloads matching",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Fake or compromised driver devices send updates far more often than every 5 seconds and exhaust the matching service.",
+                  "mitigation": "Authenticate every device, accept at most one update per driver per 5 seconds at the gateway, drop the rest, and autoscale matching workers. Principles: defense in depth, input validation.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1585,
+              "y": 210
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment Provider"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 11,
+            "id": "38c575b6-a5f4-5cb2-aa2a-b209f1d54ed4",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Payment Provider",
+              "description": "External card processor. Stores card numbers and returns a token to RideNow.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1585,
+              "y": 760
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Maps API"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 12,
+            "id": "4a072304-eb0d-5724-80ea-1dab0da8dd0c",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Maps API",
+              "description": "External maps service that calculates routes and arrival times.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 13,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "phone no. + card",
+              "description": "Passenger enters phone number and card details in the app.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Touch input (local)",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "7985ca1e-5326-5875-b86c-a5cfb71fd274",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "phone no. + card"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "d1dea580-18de-56c2-951d-faf41d72bf65"
+            },
+            "target": {
+              "cell": "9644522d-1434-5867-8e78-2c87e2289c36"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 14,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "card details (tokenization)",
+              "description": "Card number goes from the app directly to the payment provider, which returns a token. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (provider SDK)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "9b739ce2-4385-5549-b1c9-6445fbc63a6b",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "card details (tokenization)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "9644522d-1434-5867-8e78-2c87e2289c36"
+            },
+            "target": {
+              "cell": "38c575b6-a5f4-5cb2-aa2a-b209f1d54ed4"
+            },
+            "vertices": [
+              {
+                "x": 485,
+                "y": 50
+              },
+              {
+                "x": 1670,
+                "y": 50
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 15,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "trip order (route, price, token)",
+              "description": "Order with pickup, destination, client-calculated price and card token. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (TLS 1.3)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "81d1e8fd-b84f-5c57-9b4d-28ce4de12ded",
+                  "title": "T16: Trip order changed through a rogue hotspot",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "If the app accepts any certificate, a rogue Wi-Fi access point can change the destination or price inside the order request.",
+                  "mitigation": "Use TLS 1.3 with certificate pinning, sign the order with the device key, and validate the price server-side against the quote. Principles: defense in depth, input validation.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "9c807dbd-52a5-5764-a4a5-db2c4121ff74",
+            "labels": [
+              {
+                "position": 0.3398,
+                "attrs": {
+                  "label": {
+                    "text": "trip order (route, price, token)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "9644522d-1434-5867-8e78-2c87e2289c36"
+            },
+            "target": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 215
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 16,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "driver assigned, ETA",
+              "description": "Assigned driver, car details and arrival time returned to the passenger. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (TLS 1.3)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "80dd5983-11b8-59c3-99dc-d20cdb21d4a9",
+            "labels": [
+              {
+                "position": 0.6237,
+                "attrs": {
+                  "label": {
+                    "text": "driver assigned, ETA"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "target": {
+              "cell": "9644522d-1434-5867-8e78-2c87e2289c36"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 330
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 17,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "lookup, refund, block",
+              "description": "Support employee works in the dashboard.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Browser UI (local)",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "784580ca-c748-538c-854d-02945f5a03b3",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "lookup, refund, block"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "d4d3e115-e3ca-5aa2-81ce-ca9a53c69a98"
+            },
+            "target": {
+              "cell": "840a98bc-b985-5ea7-9d6a-11b271dcdfff"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 18,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "refund / block command",
+              "description": "Dashboard asks the Trip API to refund a trip or block an account. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (internal)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "27a3cf23-ef84-55a0-905c-8b8f2c9b0342",
+            "labels": [
+              {
+                "position": 0.3347,
+                "attrs": {
+                  "label": {
+                    "text": "refund / block command"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "840a98bc-b985-5ea7-9d6a-11b271dcdfff"
+            },
+            "target": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 450
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 19,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "trip & account lookup",
+              "description": "Dashboard reads trips and accounts directly from the database over the VPN link. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "7e2c4cc1-5502-5dab-963f-abbce5c3a4fb",
+            "labels": [
+              {
+                "position": 0.2659,
+                "attrs": {
+                  "label": {
+                    "text": "trip & account lookup"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "840a98bc-b985-5ea7-9d6a-11b271dcdfff"
+            },
+            "target": {
+              "cell": "b8e1e4aa-cfed-5733-9a65-ed3ed10d6551"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 560
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 20,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "accept trip",
+              "description": "Driver accepts or declines a trip offer.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Touch input (local)",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "e1d0a9e9-84f2-5c6b-bb66-570a64a1e54d",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "accept trip"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "5bb88be6-2d08-5084-9769-88418e5f8ec3"
+            },
+            "target": {
+              "cell": "f945bcfe-7f18-5b11-bc8b-d896af485ff3"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 21,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "GPS location every 5 s",
+              "description": "Driver position streamed to the matching service. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "WebSocket over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "4c67fbbd-18b3-51e9-baf8-11970aff893c",
+                  "title": "T17: Driver location stream read on public Wi-Fi",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Without certificate pinning, a rogue hotspot can read the live position stream of drivers connected to it.",
+                  "mitigation": "Pin the backend certificate in the driver app, use TLS 1.3, and authenticate the WebSocket with a short-lived token. Principle: defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "ea831bb6-9957-52c6-b954-a7a04b5836b8",
+            "labels": [
+              {
+                "position": 0.3652,
+                "attrs": {
+                  "label": {
+                    "text": "GPS location every 5 s"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f945bcfe-7f18-5b11-bc8b-d896af485ff3"
+            },
+            "target": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 800
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 22,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "trip offer",
+              "description": "Trip offer with pickup point and price pushed to the driver. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "WebSocket over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "74abee07-cfac-574c-97bb-5f8c5dfad28b",
+            "labels": [
+              {
+                "position": 0.6649,
+                "attrs": {
+                  "label": {
+                    "text": "trip offer"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "target": {
+              "cell": "f945bcfe-7f18-5b11-bc8b-d896af485ff3"
+            },
+            "vertices": [
+              {
+                "x": 725,
+                "y": 920
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 23,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "match request",
+              "description": "Trip API asks matching for the nearest free driver.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Internal gRPC",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "36e78bc9-255e-546e-abda-40b082439dcb",
+            "labels": [
+              {
+                "position": 0.8243,
+                "attrs": {
+                  "label": {
+                    "text": "match request"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "target": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "vertices": [
+              {
+                "x": 1170,
+                "y": 690
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 24,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "driver + price",
+              "description": "Chosen driver and price returned to the Trip API.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Internal gRPC",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "ebda7086-0de0-5f99-b62d-160755f9aa45",
+            "labels": [
+              {
+                "position": 0.7446,
+                "attrs": {
+                  "label": {
+                    "text": "driver + price"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "target": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "vertices": [
+              {
+                "x": 1060,
+                "y": 430
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 25,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "trip record",
+              "description": "Trip API stores orders, prices and payment tokens.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "d049d609-66ae-508e-b562-f6ddd8f093ad",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "trip record"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "target": {
+              "cell": "b8e1e4aa-cfed-5733-9a65-ed3ed10d6551"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 26,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "driver status",
+              "description": "Matching reads driver availability and ratings.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "PostgreSQL over TLS",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "2ab4fb8b-ade3-510c-ab03-ccd5e20ad5f0",
+            "labels": [
+              {
+                "position": 0.5613,
+                "attrs": {
+                  "label": {
+                    "text": "driver status"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "target": {
+              "cell": "b8e1e4aa-cfed-5733-9a65-ed3ed10d6551"
+            },
+            "vertices": [
+              {
+                "x": 1320,
+                "y": 690
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 27,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "charge / refund (token)",
+              "description": "Trip API charges or refunds the saved card token. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (REST)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "52c22d38-cce1-5473-909b-c6b67bc4f500",
+            "labels": [
+              {
+                "position": 0.28,
+                "attrs": {
+                  "label": {
+                    "text": "charge / refund (token)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0b204777-8c6e-57d4-b179-f79a3d84ff02"
+            },
+            "target": {
+              "cell": "38c575b6-a5f4-5cb2-aa2a-b209f1d54ed4"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 28,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "route & ETA request",
+              "description": "Matching asks the maps API for route and arrival time. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (REST)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": [
+                {
+                  "id": "7218fae5-d4e5-5a23-b578-15ac35a45dce",
+                  "title": "T18: Maps API outage or quota exhaustion stops matching",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "If the maps API is down or the quota runs out, no route, price or ETA can be calculated and new trips cannot be matched.",
+                  "mitigation": "Cache recent routes, configure a second maps provider as fallback, alert at 80% of the quota, and fall back to a straight-line estimate marked as provisional. Principles: defense in depth, fail-safe defaults.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "f61e0e3d-a150-598b-b481-59a2b4ff98e9",
+            "labels": [
+              {
+                "position": 0.2504,
+                "attrs": {
+                  "label": {
+                    "text": "route & ETA request"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "target": {
+              "cell": "4a072304-eb0d-5724-80ea-1dab0da8dd0c"
+            },
+            "vertices": [
+              {
+                "x": 1290,
+                "y": 800
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 29,
+            "connector": "normal",
+            "data": {
+              "type": "tm.Flow",
+              "name": "route, ETA",
+              "description": "Route and arrival time returned. Crosses the public Internet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS (REST)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "threats": []
+            },
+            "id": "ffebecc3-7313-535e-bca0-c0662d036a40",
+            "labels": [
+              {
+                "position": 0.7319,
+                "attrs": {
+                  "label": {
+                    "text": "route, ETA"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "4a072304-eb0d-5724-80ea-1dab0da8dd0c"
+            },
+            "target": {
+              "cell": "197b2a25-66ff-57e7-9d5a-eea27a7e6e99"
+            },
+            "vertices": [
+              {
+                "x": 1290,
+                "y": 915
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Course Instructor",
+    "threatTop": 18
+  }
+}
