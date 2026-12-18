@@ -2,12 +2,16 @@
   "version": "2.6.2",
   "summary": {
     "title": "CampusPay - University Portal with Tuition Payments",
-    "owner": "Student Name",
+    "owner": "Nikoloz Chanturia",
     "description": "Threat model of CampusPay, a university portal where students see grades, register for courses and pay tuition through an external bank gateway, lecturers enter and export grades, and the registrar can change any grade. Modelled before development starts, using STRIDE per element.",
     "id": 0
   },
   "detail": {
-    "contributors": [],
+    "contributors": [
+      {
+        "name": "Nikoloz Chanturia"
+      }
+    ],
     "diagrams": [
       {
         "id": 0,
@@ -1455,7 +1459,7 @@
       }
     ],
     "diagramTop": 1,
-    "reviewer": "Course Instructor",
+    "reviewer": "Maksim Iavich",
     "threatTop": 17
   }
 }

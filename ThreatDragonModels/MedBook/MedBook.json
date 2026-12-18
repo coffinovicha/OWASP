@@ -2,12 +2,16 @@
   "version": "2.6.2",
   "summary": {
     "title": "MedBook - Clinic Appointments and Lab Results",
-    "owner": "Student Name",
+    "owner": "Nikoloz Chanturia",
     "description": "Threat model of MedBook, a clinic system where patients book doctor visits and view lab results from a mobile app, doctors use a web portal from the clinic office network, and clinic staff manage doctor accounts through an admin panel. Modelled before development starts, using STRIDE per element.",
     "id": 0
   },
   "detail": {
-    "contributors": [],
+    "contributors": [
+      {
+        "name": "Nikoloz Chanturia"
+      }
+    ],
     "diagrams": [
       {
         "id": 0,
@@ -1656,7 +1660,7 @@
       }
     ],
     "diagramTop": 1,
-    "reviewer": "Course Instructor",
+    "reviewer": "Maksim Iavich",
     "threatTop": 18
   }
 }

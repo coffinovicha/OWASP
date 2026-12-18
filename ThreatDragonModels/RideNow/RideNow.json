@@ -2,12 +2,16 @@
   "version": "2.6.2",
   "summary": {
     "title": "RideNow - Taxi Ordering App",
-    "owner": "Student Name",
+    "owner": "Nikoloz Chanturia",
     "description": "Threat model of RideNow, a taxi platform where passengers order rides and pay with a saved card, drivers stream their GPS position from a driver app, a matching service assigns drivers, and support staff handle refunds and account blocks. Modelled before development starts, using STRIDE per element.",
     "id": 0
   },
   "detail": {
-    "contributors": [],
+    "contributors": [
+      {
+        "name": "Nikoloz Chanturia"
+      }
+    ],
     "diagrams": [
       {
         "id": 0,
@@ -1749,7 +1753,7 @@
       }
     ],
     "diagramTop": 1,
-    "reviewer": "Course Instructor",
+    "reviewer": "Maksim Iavich",
     "threatTop": 18
   }
 }
