@@ -562,7 +562,7 @@
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Denial of service",
-                  "description": "Automated login and registration requests trigger thousands of paid SMS messages, draining the SMS budget and loading the API.",
+                  "description": "Automated login and registration requests trigger thousands of paid SMS messages, draining the SMS budget and overloading the API.",
                   "mitigation": "Rate-limit SMS sends per phone number, IP and country prefix, add a CAPTCHA after 3 failed attempts, and set a daily spending cap with alerting at the SMS gateway. Principle: defense in depth.",
                   "modelType": "STRIDE",
                   "new": false,
